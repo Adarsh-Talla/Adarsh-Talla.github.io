@@ -91,9 +91,9 @@ export function Hero() {
                   <p className="text-sm font-semibold text-ink">{PROFILE.name}</p>
                   <p className="font-mono text-[11px] text-muted">{PROFILE.location}</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-2.5 py-1 font-mono text-[11px] text-muted tabular-nums">
+                <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-hairline bg-canvas px-2.5 py-1 font-mono text-[11px] text-muted tabular-nums">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-pitch" aria-hidden="true" />
-                  Open to Roles
+                  Full-Time &amp; Collabs
                 </span>
               </figcaption>
             </figure>
