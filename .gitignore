@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local raw context, notes, resume, and source media (never commit)
+/context/
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
