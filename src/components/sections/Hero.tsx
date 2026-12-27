@@ -93,7 +93,7 @@ export function Hero() {
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-2.5 py-1 font-mono text-[11px] text-muted tabular-nums">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-pitch" aria-hidden="true" />
-                  Open to Internships
+                  Open to Roles
                 </span>
               </figcaption>
             </figure>

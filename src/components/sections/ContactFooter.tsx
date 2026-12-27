@@ -40,7 +40,7 @@ export function ContactFooter() {
                 Hiring or building something? Let's talk.
               </h2>
               <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-muted sm:text-base">
-                Open to Product Management, Strategy, Finance, and Analytics internships.
+                Open to full-time roles, internships, and product collaborations in PM, Strategy, Finance, or Analytics.
               </p>
             </div>
 
