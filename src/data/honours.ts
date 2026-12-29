@@ -1,7 +1,7 @@
 export const MATCH_RECORD_KPI_ITEMS = [
   {
     value: 'Top 300',
-    label: 'Unstop Global Management',
+    label: 'Unstop Management Leaderboard',
   },
   {
     value: '20+',
@@ -15,10 +15,10 @@ export const MATCH_RECORD_KPI_ITEMS = [
 
 export const HONOURS = [
   {
-    title: 'Top 300 Unstop Global Management',
+    title: 'Top 300 — Unstop Management Leaderboard',
     meta: '20+ case competitions',
     detail:
-      'Placed Top 300 Unstop Global Management after entering 20+ case competitions against B-school and corporate teams.',
+      'Placed Top 300 — Unstop Management Leaderboard after entering 20+ case competitions against B-school and corporate teams.',
   },
   {
     title: 'Finalist — Tech-Track 2.0',
@@ -60,29 +60,28 @@ export const OFF_THE_PITCH = [
     id: 'athletics',
     label: 'Athletics',
     items: [
-      'Finished a 10K marathon on campus',
+      '10K college marathon finisher',
       'Department basketball team',
-      'Strength training with daily calorie and macro logs',
+      'Sports Coordinator at Hostel',
     ],
   },
   {
-    id: 'craft',
-    label: 'Craft & Stage',
+    id: 'campus',
+    label: 'Campus & Stage',
     items: [
-      'Hindi and Urdu poetry and ghazals',
-      'Multitrack audio editing',
-      'Inter-department and fest dance teams',
+      'Inter-departmental & annual fest dance teams',
+      "Organised department freshers' party",
     ],
   },
   {
-    id: 'lens',
-    label: 'Lens & Languages',
+    id: 'interests',
+    label: 'Interests',
     items: [
-      'Football analytics and match film',
-      'Macroeconomics, regional tourism, and infrastructure notes',
-      'Comics and video games',
+      'Cinephile',
+      'Geopolitics & technology',
+      'Green infrastructure',
     ],
   },
 ];
 
-export const LANGUAGES = ['EN', 'HI', 'TE', 'DE A2'];
+export const LANGUAGES = ['English', 'Hindi', 'Telugu', 'German (A2)'];

@@ -11,7 +11,7 @@ const TELEMETRY_FEED = [
   '8.52 CGPA',
   'EX-SOCIÉTÉ GÉNÉRALE',
   '340K+ ORDERS ANALYSED',
-  'TOP 300 GLOBAL UNSTOP',
+  'TOP 300 — UNSTOP MANAGEMENT LEADERBOARD',
   'NIFTY 50 DCF ENGINE',
 ];
 
@@ -83,8 +83,8 @@ export function Hero() {
               </a>
             </div>
 
-            {/* Restrained NumberTicker KPI strip */}
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-hairline pt-6 sm:grid-cols-4">
+            {/* Restrained 3-column NumberTicker KPI strip */}
+            <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-hairline pt-6 sm:grid-cols-3">
               <div>
                 <dt className="font-mono text-[11px] text-muted uppercase">MBA CGPA</dt>
                 <dd className="mt-1 text-xl font-semibold text-ink sm:text-2xl">
@@ -92,23 +92,17 @@ export function Hero() {
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] text-muted uppercase">Raw Orders</dt>
+                <dt className="font-mono text-[11px] text-muted uppercase">Orders Analysed</dt>
                 <dd className="mt-1 text-xl font-semibold text-ink sm:text-2xl">
                   <NumberTicker value={340249} />
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[11px] text-muted uppercase">Unstop Global</dt>
+                <dt className="font-mono text-[11px] text-muted uppercase">
+                  Unstop Management Leaderboard
+                </dt>
                 <dd className="mt-1 text-xl font-semibold text-emerald-accessible sm:text-2xl">
                   <NumberTicker value={300} prefix="Top " />
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[11px] text-muted uppercase">LC Cycle Time</dt>
-                <dd className="mt-1 text-xl font-semibold text-emerald-accessible sm:text-2xl">
-                  <NumberTicker value={3} suffix="d" />
-                  <span className="font-mono text-base font-normal text-muted"> → </span>
-                  <NumberTicker value={4} prefix="<" suffix="h" />
                 </dd>
               </div>
             </dl>
