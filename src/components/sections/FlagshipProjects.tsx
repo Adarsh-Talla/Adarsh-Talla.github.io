@@ -1,8 +1,10 @@
-import { useState } from 'react';
 import { ArrowUpRight, Lock } from 'lucide-react';
 import { FLAGSHIP_PROJECTS, type FlagshipProject } from '../../data/projects';
 import { BorderBeam } from '../ui/BorderBeam';
-import { TacticalDrawer } from './TacticalDrawer';
+
+interface FlagshipProjectsProps {
+  onSelectProject: (project: FlagshipProject) => void;
+}
 
 function TradeFinanceSchematic() {
   return (
@@ -66,9 +68,7 @@ function TradeFinanceSchematic() {
   );
 }
 
-export function FlagshipProjects() {
-  const [selected, setSelected] = useState<FlagshipProject | null>(null);
-
+export function FlagshipProjects({ onSelectProject }: FlagshipProjectsProps) {
   return (
     <section id="work" className="border-b border-hairline py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -92,7 +92,7 @@ export function FlagshipProjects() {
             <button
               key={project.id}
               type="button"
-              onClick={() => setSelected(project)}
+              onClick={() => onSelectProject(project)}
               className="card-elevate group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-hairline bg-surface text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
             >
               <BorderBeam size={140} duration={4.5} />
@@ -147,8 +147,6 @@ export function FlagshipProjects() {
           ))}
         </div>
       </div>
-
-      <TacticalDrawer project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }
