@@ -42,16 +42,16 @@ export const CAMPUS_LEADERSHIP = [
       'Run analytics workshops, peer reviews, and hiring tests. Co-managed a ₹1 lakh budget and events for 800+ students, including Vizathon 2026 (200+ participants).',
   },
   {
-    title: "Class Representative (CR) & Students' Council Executive",
+    title: 'Class Representative (CR)',
     org: 'MANIT Bhopal',
     detail:
       'Represent the MBA cohort in academic scheduling, placement coordination, and institute meetings.',
   },
   {
-    title: 'Event Coordinator — Tribal Heritage Week',
+    title: "Executive Member — Students' Council",
     org: 'MANIT Bhopal',
     detail:
-      "Scheduled stage performances, traditional dances, and campus exhibits for Madhya Pradesh's Tribal Heritage Week.",
+      'Represented student interests across institute-level governance, administrative coordination, and flagship campus initiatives.',
   },
 ];
 
@@ -60,26 +60,27 @@ export const OFF_THE_PITCH = [
     id: 'athletics',
     label: 'Athletics',
     items: [
-      '10K college marathon finisher',
-      'Department basketball team',
-      'Sports Coordinator at Hostel',
+      'Hostel Sports Coordinator',
+      'Department Basketball Squad',
+      '10K Endurance Run Finisher',
     ],
   },
   {
     id: 'campus',
     label: 'Campus & Stage',
     items: [
-      'Inter-departmental & annual fest dance teams',
-      "Organised department freshers' party",
+      "Event Lead — Department Freshers' Welcome",
+      'Member — Department & Annual Fest Dance Teams',
     ],
   },
   {
     id: 'interests',
     label: 'Interests',
     items: [
+      'Geopolitics, Economics & Tech',
+      'ESG & Green Infrastructure',
+      'Football & Tactical Analysis',
       'Cinephile',
-      'Geopolitics & technology',
-      'Green infrastructure',
     ],
   },
 ];
