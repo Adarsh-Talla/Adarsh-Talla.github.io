@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Lock } from 'lucide-react';
 import { FLAGSHIP_PROJECTS, type FlagshipProject } from '../../data/projects';
+import { BorderBeam } from '../ui/BorderBeam';
 import { TacticalDrawer } from './TacticalDrawer';
 
 function TradeFinanceSchematic() {
@@ -92,15 +93,19 @@ export function FlagshipProjects() {
               key={project.id}
               type="button"
               onClick={() => setSelected(project)}
-              className="card-elevate group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-hairline bg-surface text-left focus-visible:outline-2 focus-visible:outline-emerald-pitch"
+              className="card-elevate group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-hairline bg-surface text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
             >
+              <BorderBeam size={140} duration={4.5} />
               {project.image ? (
                 <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-hairline bg-canvas">
                   <img
                     src={project.image}
                     alt={project.imageAlt ?? project.title}
+                    width={2000}
+                    height={1125}
                     className="card-media-zoom h-full w-full object-cover object-top"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
               ) : (

@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Github, Lock, X } from 'lucide-react';
 import type { FlagshipProject } from '../../data/projects';
+import { useLenis } from '../../hooks/useLenis';
 import { DRAWER_EASE, UI_EASE_OUT } from '../../lib/motion';
 
 interface TacticalDrawerProps {
@@ -14,6 +16,7 @@ const FOCUSABLE_SELECTOR =
 
 export function TacticalDrawer({ project, onClose }: TacticalDrawerProps) {
   const reduce = useReducedMotion();
+  const lenis = useLenis();
   const panelRef = useRef<HTMLElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
@@ -21,12 +24,17 @@ export function TacticalDrawer({ project, onClose }: TacticalDrawerProps) {
   useEffect(() => {
     if (!project) return;
 
-    // Remember the trigger element so focus returns cleanly on close
+    // Remember trigger element, freeze Lenis + body scroll, mark background inert
     restoreFocusRef.current = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const backgroundTargets = Array.from(
+      document.querySelectorAll<HTMLElement>('#root')
+    );
+    const prevInert = backgroundTargets.map((el) => el.hasAttribute('inert'));
+    backgroundTargets.forEach((el) => el.setAttribute('inert', ''));
+    lenis.stop();
 
-    // Focus the close button once mounted
     const raf = window.requestAnimationFrame(() => {
       closeBtnRef.current?.focus();
     });
@@ -41,9 +49,17 @@ export function TacticalDrawer({ project, onClose }: TacticalDrawerProps) {
       if (e.key === 'Tab' && panelRef.current) {
         const focusables = Array.from(
           panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
-        ).filter((el) => el.offsetParent !== null);
+        ).filter(
+          (el) =>
+            el.getClientRects().length > 0 &&
+            window.getComputedStyle(el).visibility !== 'hidden'
+        );
 
-        if (focusables.length === 0) return;
+        if (focusables.length === 0) {
+          e.preventDefault();
+          panelRef.current.focus();
+          return;
+        }
 
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
@@ -65,12 +81,16 @@ export function TacticalDrawer({ project, onClose }: TacticalDrawerProps) {
     return () => {
       window.cancelAnimationFrame(raf);
       document.body.style.overflow = prevOverflow;
+      backgroundTargets.forEach((el, i) => {
+        if (!prevInert[i]) el.removeAttribute('inert');
+      });
+      lenis.start();
       window.removeEventListener('keydown', handleKeyDown);
       restoreFocusRef.current?.focus();
     };
-  }, [project, onClose]);
+  }, [project, onClose, lenis]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {project && (
         <div
@@ -92,18 +112,22 @@ export function TacticalDrawer({ project, onClose }: TacticalDrawerProps) {
             className="absolute inset-0 cursor-pointer bg-black/60 backdrop-blur-[4px]"
           />
 
-          {/* Slide-over panel (iOS/Apple drawer curve, faster exit) */}
+          {/* Slide-over panel (iOS/Apple sheet curve, faster exit, Lenis-isolated scroll) */}
           <motion.aside
             ref={panelRef}
+            tabIndex={-1}
+            data-lenis-prevent
+            data-lenis-prevent-wheel
+            data-lenis-prevent-touch
             initial={reduce ? { opacity: 0 } : { x: '100%' }}
             animate={reduce ? { opacity: 1 } : { x: 0 }}
             exit={
               reduce
-                ? { opacity: 0, transition: { duration: 0.16, ease: UI_EASE_OUT } }
-                : { x: '100%', transition: { duration: 0.22, ease: DRAWER_EASE } }
+                ? { opacity: 0, transition: { duration: 0.14, ease: UI_EASE_OUT } }
+                : { x: '100%', transition: { duration: 0.2, ease: DRAWER_EASE } }
             }
-            transition={{ duration: reduce ? 0.18 : 0.34, ease: DRAWER_EASE }}
-            className="relative z-10 flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-hairline bg-surface shadow-drawer"
+            transition={{ duration: reduce ? 0.16 : 0.32, ease: DRAWER_EASE }}
+            className="relative z-10 flex h-full w-full max-w-2xl flex-col overflow-y-auto overscroll-contain border-l border-hairline bg-surface shadow-drawer focus:outline-none"
           >
             {/* Sticky drawer header */}
             <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-hairline bg-surface/95 px-6 py-5 backdrop-blur-md">
@@ -141,6 +165,9 @@ export function TacticalDrawer({ project, onClose }: TacticalDrawerProps) {
                   <img
                     src={project.image}
                     alt={project.imageAlt ?? project.title}
+                    width={2000}
+                    height={1125}
+                    decoding="async"
                     className="aspect-[16/10] w-full object-cover object-top"
                   />
                 </div>
@@ -148,7 +175,7 @@ export function TacticalDrawer({ project, onClose }: TacticalDrawerProps) {
 
               <div>
                 <h4 className="font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">
-                  Match State — Business Problem
+                  Business Problem
                 </h4>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-ink">
                   {project.matchState}
@@ -157,7 +184,7 @@ export function TacticalDrawer({ project, onClose }: TacticalDrawerProps) {
 
               <div className="border-t border-hairline pt-6">
                 <h4 className="font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">
-                  The Play — Architecture & Decisions
+                  Architecture &amp; Decisions
                 </h4>
                 <ul className="mt-3 space-y-3">
                   {project.thePlay.map((step, i) => (
@@ -173,7 +200,7 @@ export function TacticalDrawer({ project, onClose }: TacticalDrawerProps) {
 
               <div className="border-t border-hairline pt-6">
                 <h4 className="font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase">
-                  Full-Time Stats — Quantified Impact
+                  Quantified Impact
                 </h4>
                 <div className="mt-4 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-2">
                   {project.stats.map((stat) => (
@@ -251,6 +278,7 @@ export function TacticalDrawer({ project, onClose }: TacticalDrawerProps) {
           </motion.aside>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

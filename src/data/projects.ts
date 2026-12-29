@@ -50,18 +50,18 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     headlineMetric: '+₹6.89L',
     headlineLabel: '8-week P&L swing',
     matchState:
-      'Zippto needed a straight answer on midnight delivery (00:00–04:00 IST) across 4 cities and 16 weeks: keep night ops running, end the ₹25 free-delivery waiver, or close under-used night stores?',
+      'Zippto needed a call on midnight delivery (00:00–04:00 IST) across 4 cities and 16 weeks: keep night ops running, end the ₹25 free-delivery waiver, or close under-used dark stores.',
     thePlay: [
-      'Wrote a 10-view DuckDB SQL cleaning pipeline over 340,249 raw orders (316,981 delivered; 102,224 UTC→IST fixes; 3,702 duplicates dropped; 10,005 refunds linked).',
+      'Wrote a 10-view DuckDB SQL cleaning pipeline over 340,249 raw orders (316,981 delivered; 102,224 UTC-to-IST fixes; 3,702 duplicates dropped; 10,005 refunds linked).',
       'Ran SciPy checks: SRM balance, 9-metric Welch t-tests, Week 9–16 novelty decay, RCT and DiD Daytime Halo tests, and a 4-week OLS demand forecast.',
-      'Added a read-only Groq AI Analyst (openai/gpt-oss-120b with gpt-oss-20b fallback) that writes DuckDB SQL, runs it live, plots Plotly charts, and exposes the SQL query for audit.',
+      'Built a read-only Groq AI Analyst (openai/gpt-oss-120b with gpt-oss-20b fallback) that writes DuckDB SQL, runs it live, renders Plotly charts, and opens the SQL query for audit.',
     ],
     stats: [
-      { label: 'Cleaned Orders', value: '316,981', note: 'from 340,249 raw' },
-      { label: 'Night vs. Day CM', value: '−₹21.52 / +₹97.17', note: 'Hyderabad: −₹52.14' },
-      { label: 'Store Fixed Cost', value: '₹20.6 L', note: 'across 896 store-nights' },
-      { label: 'Free-Delivery Lift', value: '+14.85%', positive: true, note: 'W9 +36.57% → W16 −0.03%' },
-      { label: 'Projected Turnaround', value: '+₹57,130 / 8 wk', positive: true, note: 'from −₹6.32 L loss' },
+      { label: 'Cleaned Orders', value: '316,981 delivered', note: 'from 340,249 raw orders' },
+      { label: 'Night vs. Day Margin', value: '-₹21.52 vs ₹97.17', note: 'Hyderabad: -₹52.14' },
+      { label: 'Store Fixed Cost', value: '₹20.6 Lakh', note: 'across 896 store-nights' },
+      { label: 'Free-Delivery Lift', value: '+14.85%', positive: true, note: 'W9 +36.57% → W16 -0.03%' },
+      { label: 'Projected Turnaround', value: '+₹57,130 / 8 wk', positive: true, note: 'from -₹6.32 Lakh loss' },
       { label: 'Daytime Halo (RCT)', value: 'p = 0.275', note: 'not significant' },
     ],
     stack: ['Python 3.11', 'DuckDB', 'SQL', 'SciPy', 'Streamlit', 'Plotly', 'Groq LLM'],
@@ -137,7 +137,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     headlineMetric: '3d → <4h',
     headlineLabel: 'LC issuance cycle',
     matchState:
-      'Manual Letter of Credit (LC) issuance across 6 banking systems took 3 days per cycle and left room for data-mapping errors.',
+      'Manual Letter of Credit (LC) issuance across 6 banking systems took 3 days per cycle. Cutting it from 3 days to under 4 hours meant removing manual handoffs and data-mapping errors.',
     thePlay: [
       'Connected SWIFT messages directly to core banking REST APIs across 6 systems to remove manual handoffs.',
       'Collected requirements from ops and engineering, wrote process flows and functional specs, and shipped 2 weeks early.',
@@ -162,7 +162,7 @@ export const LAB_PROJECTS: LabProject[] = [
     year: '2025',
     metric: '78.9% variance',
     summary:
-      'Grouped 12 service attributes into 3 experience drivers in SPSS 25 (N=150 real plus calibrated survey data). Operational Efficiency had the strongest pull on satisfaction (beta 0.39).',
+      'Grouped 12 service attributes into 3 factors in SPSS 25 (N=150 real plus calibrated survey responses). Operational Efficiency predicted satisfaction most strongly (beta 0.39).',
   },
   {
     id: 'zomato-global',

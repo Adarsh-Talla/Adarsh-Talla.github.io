@@ -21,7 +21,7 @@ export const PROFILE = {
   brand: 'The Tactical Boardroom',
   headline: 'Finance & Product Strategist Who Ships Code',
   subhead:
-    'MBA candidate at MANIT Bhopal (8.52 CGPA). Previously built trade finance automation at Société Générale. Now shipping analytics tools, DCF models, and AI workflows that run in production.',
+    'MBA candidate at MANIT Bhopal (8.52 CGPA). Previously automated trade finance workflows at Société Générale. I build analytics pipelines, valuation models, and AI tools that run in production.',
   location: 'Bhopal, India',
   email: 'adarshtalla03@gmail.com',
   linkedin: 'https://www.linkedin.com/in/adarsh-talla/',
@@ -97,6 +97,6 @@ export const LEADERSHIP = [
   {
     title: "Executive Member, Students' Council",
     org: 'MANIT Bhopal',
-    detail: 'Run institute-level student events. Finalist at Tech-Track 2.0 (2025) and IIM Udaipur VAAD-VIVAAD debate (500+ participants).',
+    detail: 'Run institute-level student events. Finalist at Tech-Track 2.0 (2025) and IIM Udaipur VAAD-VIVAAD debate (500+ debate participants).',
   },
 ];
