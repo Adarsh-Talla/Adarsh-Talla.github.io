@@ -18,6 +18,11 @@ interface PitchMapProps {
   onOpenProjectDrawer: (drawerId: string) => void;
 }
 
+const DESKTOP_W = 1000;
+const DESKTOP_H = 620;
+const MOBILE_W = 620;
+const MOBILE_H = 1000;
+
 function useIsDesktop() {
   const [isDesktop, setIsDesktop] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
@@ -35,14 +40,12 @@ function useIsDesktop() {
 }
 
 /**
- * Canonical pitch coords are vertical (x: left->right, y: attack 0 -> defence 100).
- * On desktop we project horizontally (Defence left -> Attack right).
+ * Dataset stores exact horizontal desktop coordinates (x: 0..100 Defence -> Attack, y: 0..100 centerline y=50).
+ * Mobile vertical mapping derives directly via mobileX = y, mobileY = 100 - x (Defence bottom, Attack top).
  */
 function projectCoord(coord: Coord, isDesktop: boolean): Coord {
-  if (isDesktop) {
-    return { x: 100 - coord.y, y: coord.x };
-  }
-  return coord;
+  if (isDesktop) return coord;
+  return { x: coord.y, y: 100 - coord.x };
 }
 
 export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
@@ -54,6 +57,9 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
 
   const isDesktop = useIsDesktop();
   const reduce = useReducedMotion();
+
+  const vbW = isDesktop ? DESKTOP_W : MOBILE_W;
+  const vbH = isDesktop ? DESKTOP_H : MOBILE_H;
 
   const activeFormation = FORMATIONS.find((f) => f.id === formationId) ?? FORMATIONS[0];
   const selectedNode = PITCH_NODES.find((n) => n.id === selectedNodeId) ?? PITCH_NODES[0];
@@ -75,7 +81,7 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
 
   const handleFormationChange = (next: FormationId) => {
     setFormationId(next);
-    setSequenceId(null); // Cleanly clear any active playbook sequence
+    setSequenceId(null);
     setMode('formation');
   };
 
@@ -111,11 +117,9 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  aria-controls="tactical-pitch-panel"
-                  aria-label={`Switch formation to ${f.label}`}
                   onClick={() => handleFormationChange(f.id)}
                   className={cn(
-                    'pressable relative min-h-[40px] cursor-pointer rounded-lg px-3 py-2 font-mono text-[11px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
+                    'pressable relative min-h-[40px] cursor-pointer rounded-lg px-3 py-2 font-mono text-[11px] font-medium transition-colors duration-150',
                     isSelected ? 'text-ink' : 'text-muted hover:text-ink'
                   )}
                 >
@@ -123,7 +127,7 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                     <motion.span
                       layoutId="formation-tab-pill"
                       transition={reduce ? { duration: 0.1 } : SETTLE_SPRING}
-                      className="absolute inset-0 rounded-lg border border-[var(--accent-text)]/65 bg-[var(--accent-subtle)]"
+                      className="absolute inset-0 rounded-lg border border-emerald-pitch/60 bg-[var(--accent-subtle)]"
                       aria-hidden="true"
                     />
                   )}
@@ -133,7 +137,6 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
             })}
           </div>
 
-          {/* Heatmap Toggle */}
           <div
             role="group"
             aria-label="Pitch view mode"
@@ -146,10 +149,9 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                   key={m}
                   type="button"
                   aria-pressed={isActive}
-                  aria-label={m === 'formation' ? 'Show formation view' : 'Show impact heatmap view'}
                   onClick={() => setMode(m)}
                   className={cn(
-                    'pressable relative min-h-[40px] cursor-pointer rounded-lg px-3.5 py-2 font-mono text-[11px] font-medium capitalize transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
+                    'pressable relative min-h-[40px] cursor-pointer rounded-lg px-3.5 py-2 font-mono text-[11px] font-medium capitalize transition-colors duration-150',
                     isActive ? 'text-ink' : 'text-muted hover:text-ink'
                   )}
                 >
@@ -169,8 +171,7 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
         </div>
 
         {/* Main Tactical Board: Desktop 65% Pitch / 35% Inspector; Mobile stacked */}
-        <div id="tactical-pitch-panel" className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Pitch Container (Left 8 cols ~66% on lg) */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-8">
             <div className="rounded-xl border border-hairline bg-surface p-3 sm:p-5">
               {/* Pitch Header Telemetry */}
@@ -188,34 +189,32 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                 </span>
               </div>
 
-              {/* Responsive Pitch Surface */}
+              {/* Exact proportional SVG + w-0 h-0 center-anchored HTML node overlay */}
               <div
                 className={cn(
                   'relative mx-auto w-full select-none',
-                  isDesktop ? 'aspect-[100/66]' : 'aspect-[3/4] max-w-[360px]'
+                  isDesktop ? 'aspect-[1000/620]' : 'aspect-[620/1000] max-w-[360px]'
                 )}
               >
                 <svg
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  className="h-full w-full"
+                  viewBox={`0 0 ${vbW} ${vbH}`}
+                  className="block h-full w-full"
                   role="img"
                   aria-label="Interactive Opta-style tactical football pitch mapping finance, product, analytics, and engineering skills"
                 >
                   <defs>
-                    {/* Directional arrowhead for animated playbook passing lanes */}
                     <marker
                       id="pass-arrow"
-                      markerWidth="5"
-                      markerHeight="5"
-                      refX="3.8"
-                      refY="2.5"
+                      markerWidth="10"
+                      markerHeight="10"
+                      refX="7"
+                      refY="5"
                       orient="auto"
+                      markerUnits="userSpaceOnUse"
                     >
-                      <path d="M 0 0.6 L 4.2 2.5 L 0 4.4 Z" fill="var(--accent-text)" />
+                      <path d="M 0 1 L 8.5 5 L 0 9 Z" fill="var(--accent-emerald)" />
                     </marker>
 
-                    {/* Layered emerald heatmap radial gradients */}
                     {HEAT_ZONES.map((z) => (
                       <radialGradient key={z.id} id={`heat-${z.id}`} cx="50%" cy="50%" r="50%">
                         <stop offset="0%" stopColor="#10B981" stopOpacity={z.intensity} />
@@ -225,43 +224,43 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                     ))}
                   </defs>
 
-                  {/* Pitch Outline & Opta Markings */}
+                  {/* Pitch Boundary */}
                   <rect
-                    x="2"
-                    y="2"
-                    width="96"
-                    height="96"
-                    rx="1.5"
+                    x={20}
+                    y={20}
+                    width={vbW - 40}
+                    height={vbH - 40}
+                    rx={12}
                     fill="var(--bg-canvas)"
                     stroke="var(--pitch-line)"
-                    strokeWidth="0.4"
+                    strokeWidth={2}
                   />
 
                   {isDesktop ? (
                     <>
-                      {/* Horizontal markings: Defence Left -> Attack Right */}
-                      <line x1="50" y1="2" x2="50" y2="98" stroke="var(--pitch-line)" strokeWidth="0.35" />
-                      <ellipse cx="50" cy="50" rx="8.5" ry="12.5" fill="none" stroke="var(--pitch-line)" strokeWidth="0.35" />
-                      <circle cx="50" cy="50" r="0.6" fill="var(--pitch-line)" />
+                      {/* Horizontal symmetrical markings (centerline at y=310, halfway at x=500) */}
+                      <line x1={500} y1={20} x2={500} y2={600} stroke="var(--pitch-line)" strokeWidth={1.8} />
+                      <circle cx={500} cy={310} r={80} fill="none" stroke="var(--pitch-line)" strokeWidth={1.8} />
+                      <circle cx={500} cy={310} r={4} fill="var(--pitch-line)" />
                       {/* Left (Defence) box */}
-                      <rect x="2" y="22" width="15" height="56" fill="none" stroke="var(--pitch-line)" strokeWidth="0.35" />
-                      <rect x="2" y="36" width="6" height="28" fill="none" stroke="var(--pitch-line)" strokeWidth="0.3" />
+                      <rect x={20} y={142} width={144} height={336} fill="none" stroke="var(--pitch-line)" strokeWidth={1.8} />
+                      <rect x={20} y={226} width={54} height={168} fill="none" stroke="var(--pitch-line)" strokeWidth={1.5} />
                       {/* Right (Attack) box */}
-                      <rect x="83" y="22" width="15" height="56" fill="none" stroke="var(--pitch-line)" strokeWidth="0.35" />
-                      <rect x="92" y="36" width="6" height="28" fill="none" stroke="var(--pitch-line)" strokeWidth="0.3" />
+                      <rect x={836} y={142} width={144} height={336} fill="none" stroke="var(--pitch-line)" strokeWidth={1.8} />
+                      <rect x={926} y={226} width={54} height={168} fill="none" stroke="var(--pitch-line)" strokeWidth={1.5} />
                     </>
                   ) : (
                     <>
-                      {/* Vertical markings: Attack Top -> Defence Bottom */}
-                      <line x1="2" y1="50" x2="98" y2="50" stroke="var(--pitch-line)" strokeWidth="0.35" />
-                      <ellipse cx="50" cy="50" rx="12" ry="9" fill="none" stroke="var(--pitch-line)" strokeWidth="0.35" />
-                      <circle cx="50" cy="50" r="0.6" fill="var(--pitch-line)" />
+                      {/* Vertical symmetrical markings (centerline at x=310, halfway at y=500) */}
+                      <line x1={20} y1={500} x2={600} y2={500} stroke="var(--pitch-line)" strokeWidth={1.8} />
+                      <circle cx={310} cy={500} r={80} fill="none" stroke="var(--pitch-line)" strokeWidth={1.8} />
+                      <circle cx={310} cy={500} r={4} fill="var(--pitch-line)" />
                       {/* Top (Attack) box */}
-                      <rect x="22" y="2" width="56" height="15" fill="none" stroke="var(--pitch-line)" strokeWidth="0.35" />
-                      <rect x="36" y="2" width="28" height="6" fill="none" stroke="var(--pitch-line)" strokeWidth="0.3" />
+                      <rect x={142} y={20} width={336} height={144} fill="none" stroke="var(--pitch-line)" strokeWidth={1.8} />
+                      <rect x={226} y={20} width={168} height={54} fill="none" stroke="var(--pitch-line)" strokeWidth={1.5} />
                       {/* Bottom (Defence) box */}
-                      <rect x="22" y="83" width="56" height="15" fill="none" stroke="var(--pitch-line)" strokeWidth="0.35" />
-                      <rect x="36" y="92" width="28" height="6" fill="none" stroke="var(--pitch-line)" strokeWidth="0.3" />
+                      <rect x={142} y={836} width={336} height={144} fill="none" stroke="var(--pitch-line)" strokeWidth={1.8} />
+                      <rect x={226} y={926} width={168} height={54} fill="none" stroke="var(--pitch-line)" strokeWidth={1.5} />
                     </>
                   )}
 
@@ -270,21 +269,22 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                     {mode === 'heatmap' &&
                       HEAT_ZONES.map((zone) => {
                         const center = projectCoord({ x: zone.cx, y: zone.cy }, isDesktop);
-                        const rx = isDesktop ? zone.ry : zone.rx;
-                        const ry = isDesktop ? zone.rx : zone.ry;
+                        const cx = (center.x / 100) * vbW;
+                        const cy = (center.y / 100) * vbH;
+                        const rx = ((isDesktop ? zone.rx : zone.ry) / 100) * vbW;
+                        const ry = ((isDesktop ? zone.ry : zone.rx) / 100) * vbH;
                         const isZoneFocused = heatZoneId === zone.id;
                         return (
                           <motion.ellipse
                             key={zone.id}
-                            cx={center.x}
-                            cy={center.y}
+                            cx={cx}
+                            cy={cy}
                             rx={rx}
                             ry={ry}
                             fill={`url(#heat-${zone.id})`}
-                            stroke={isZoneFocused ? 'var(--accent-text)' : 'transparent'}
-                            strokeOpacity={isZoneFocused ? 0.65 : 0}
-                            strokeWidth="0.4"
-                            strokeDasharray="1.5 1.5"
+                            stroke={isZoneFocused ? 'rgba(16,185,129,0.55)' : 'transparent'}
+                            strokeWidth={2}
+                            strokeDasharray="8 8"
                             initial={{ opacity: 0 }}
                             animate={{ opacity: isZoneFocused ? 1 : 0.72 }}
                             exit={{ opacity: 0 }}
@@ -294,7 +294,7 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                       })}
                   </AnimatePresence>
 
-                  {/* Animated Playbook Passing Sequence Paths */}
+                  {/* Animated Playbook Passing Sequence Paths — exact center-to-center coordinates */}
                   <AnimatePresence>
                     {mode === 'formation' &&
                       activeSequence &&
@@ -304,22 +304,27 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                         const b = nodePosMap.get(toId);
                         if (!a || !b) return null;
 
-                        // Shorten segment slightly so arrowheads land neatly beside the target node
-                        const dx = b.x - a.x;
-                        const dy = b.y - a.y;
-                        const len = Math.hypot(dx, dy) || 1;
-                        const trimEnd = isDesktop ? 4.2 : 5.6;
-                        const tx = b.x - (dx / len) * trimEnd;
-                        const ty = b.y - (dy / len) * trimEnd;
+                        const x1 = (a.x / 100) * vbW;
+                        const y1 = (a.y / 100) * vbH;
+                        const x2 = (b.x / 100) * vbW;
+                        const y2 = (b.y / 100) * vbH;
+
+                        // Stop arrowhead precisely at the outer edge of the target circle (radius ~32px in SVG units)
+                        const dx = x2 - x1;
+                        const dy = y2 - y1;
+                        const dist = Math.hypot(dx, dy) || 1;
+                        const edgePad = isDesktop ? 34 : 46;
+                        const tx = x2 - (dx / dist) * edgePad;
+                        const ty = y2 - (dy / dist) * edgePad;
 
                         return (
                           <motion.path
                             key={`${activeSequence.id}-${fromId}-${toId}`}
-                            d={`M ${a.x} ${a.y} L ${tx} ${ty}`}
+                            d={`M ${x1} ${y1} L ${tx} ${ty}`}
                             fill="none"
                             pathLength={1}
-                            stroke="var(--accent-text)"
-                            strokeWidth={isDesktop ? '0.62' : '0.78'}
+                            stroke="var(--accent-emerald)"
+                            strokeWidth={isDesktop ? 2.6 : 3.4}
                             strokeLinecap="round"
                             strokeDasharray="1"
                             markerEnd="url(#pass-arrow)"
@@ -337,38 +342,38 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                   </AnimatePresence>
                 </svg>
 
-                {/* Interactive Heat Zone Hit Targets (Heatmap Mode) */}
+                {/* Heat Zone Hit Targets (Heatmap Mode) — w-0 h-0 center-anchored */}
                 {mode === 'heatmap' &&
                   HEAT_ZONES.map((zone) => {
                     const center = projectCoord({ x: zone.cx, y: zone.cy }, isDesktop);
                     const isFocused = heatZoneId === zone.id;
                     return (
-                      <button
+                      <div
                         key={zone.id}
-                        type="button"
-                        onMouseEnter={() => setHeatZoneId(zone.id)}
-                        onFocus={() => setHeatZoneId(zone.id)}
-                        onClick={() => setHeatZoneId(zone.id)}
-                        aria-pressed={isFocused}
-                        aria-label={`Inspect heatmap zone ${zone.name}`}
-                        style={{
-                          left: `${center.x}%`,
-                          top: `${center.y}%`,
-                          transform: 'translate(-50%, -50%)',
-                        }}
-                        className={cn(
-                          'absolute z-20 flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
-                          isFocused
-                            ? 'border-[var(--accent-text)] bg-surface/95 text-emerald-accessible'
-                            : 'border-hairline bg-surface/80 text-muted hover:text-ink'
-                        )}
+                        style={{ left: `${center.x}%`, top: `${center.y}%` }}
+                        className="absolute z-20 h-0 w-0"
                       >
-                        {zone.name}
-                      </button>
+                        <button
+                          type="button"
+                          onMouseEnter={() => setHeatZoneId(zone.id)}
+                          onFocus={() => setHeatZoneId(zone.id)}
+                          onClick={() => setHeatZoneId(zone.id)}
+                          aria-pressed={isFocused}
+                          aria-label={`Inspect heatmap zone ${zone.name}`}
+                          className={cn(
+                            'absolute top-0 left-0 flex min-h-[44px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border px-3 py-1 font-mono text-[10px] font-medium whitespace-nowrap transition-colors duration-150',
+                            isFocused
+                              ? 'border-emerald-pitch bg-surface/95 text-emerald-accessible'
+                              : 'border-hairline bg-surface/85 text-muted hover:text-ink'
+                          )}
+                        >
+                          {zone.name}
+                        </button>
+                      </div>
                     );
                   })}
 
-                {/* 10 Shared Morphing Outfield Nodes */}
+                {/* 10 Shared Morphing Nodes — w-0 h-0 Framer anchor avoids transform overwrite bug */}
                 {projectedNodes.map((node) => {
                   const isPrimary = activeFormation.primaryNodes.includes(node.id);
                   const stepIndex = activeSequence ? activeSequence.steps.indexOf(node.id) : -1;
@@ -377,7 +382,7 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
 
                   const nodeOpacity =
                     mode === 'heatmap'
-                      ? 0.25
+                      ? 0.22
                       : activeSequence
                         ? inSequence
                           ? 1
@@ -389,38 +394,41 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                   const isHighlighted = mode === 'formation' && (inSequence || isSelected);
 
                   return (
-                    <motion.button
+                    <motion.div
                       key={node.id}
-                      type="button"
-                      onClick={() => {
-                        setMode('formation');
-                        setSelectedNodeId(node.id);
-                        if (activeSequence && !inSequence) setSequenceId(null);
-                      }}
-                      onFocus={() => {
-                        if (mode === 'formation' && !activeSequence) setSelectedNodeId(node.id);
-                      }}
                       animate={{
                         left: `${node.pos.x}%`,
                         top: `${node.pos.y}%`,
                         opacity: nodeOpacity,
-                        scale: isHighlighted && !reduce ? 1.05 : 1,
                       }}
-                      whileTap={reduce ? undefined : { scale: 0.94 }}
                       transition={reduce ? { duration: 0.1 } : SETTLE_SPRING}
-                      aria-pressed={isHighlighted}
-                      aria-label={`${node.zone}: ${node.shortCode} ${node.label}${inSequence ? `, sequence step ${stepIndex + 1}` : ''}`}
-                      style={{ transform: 'translate(-50%, -50%)' }}
-                      className="group absolute z-10 flex min-h-[44px] min-w-[44px] cursor-pointer flex-col items-center justify-center gap-1 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                      className="absolute z-10 h-0 w-0"
                     >
-                      <span className="relative">
+                      {/* Centered 44x44 tap target anchored at exact (0,0) of wrapper */}
+                      <motion.button
+                        type="button"
+                        onClick={() => {
+                          setMode('formation');
+                          setSelectedNodeId(node.id);
+                          if (activeSequence && !inSequence) setSequenceId(null);
+                        }}
+                        onFocus={() => {
+                          if (mode === 'formation' && !activeSequence) setSelectedNodeId(node.id);
+                        }}
+                        animate={{ scale: isHighlighted && !reduce ? 1.05 : 1 }}
+                        whileTap={reduce ? undefined : { scale: 0.94 }}
+                        transition={reduce ? { duration: 0.1 } : TACTILE_SPRING}
+                        aria-pressed={isHighlighted}
+                        aria-label={`${node.shortCode} ${node.label}${inSequence ? `, sequence step ${stepIndex + 1}` : ''}`}
+                        className="group relative -mt-[22px] -ml-[22px] flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-full focus-visible:outline-none"
+                      >
                         <span
                           className={cn(
-                            'flex h-9 w-9 items-center justify-center rounded-full border font-mono text-[10px] font-semibold group-focus-visible:ring-2 group-focus-visible:ring-[var(--focus-ring)] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[var(--bg-canvas)]',
+                            'flex h-9 w-9 items-center justify-center rounded-full border font-mono text-[10px] font-semibold',
                             isHighlighted
-                              ? 'border-[var(--accent-text)] bg-emerald-pitch text-[#090A0C] ring-2 ring-[var(--focus-ring)]/40 ring-offset-2 ring-offset-[var(--bg-canvas)]'
+                              ? 'border-emerald-pitch bg-emerald-pitch text-[#090A0C] ring-2 ring-[var(--accent-emerald)]/35 ring-offset-2 ring-offset-[var(--bg-canvas)]'
                               : isPrimary
-                                ? 'border-[var(--border-strong)] bg-surface text-ink group-hover:border-[var(--accent-text)]'
+                                ? 'border-[var(--border-strong)] bg-surface text-ink group-hover:border-emerald-pitch'
                                 : 'border-hairline bg-surface text-muted group-hover:border-[var(--border-strong)] group-hover:text-ink'
                           )}
                           style={{
@@ -431,31 +439,30 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                           {node.shortCode}
                         </span>
 
-                        {/* Sequence Step Badge (1..N) */}
                         {inSequence && mode === 'formation' && (
                           <motion.span
                             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={TACTILE_SPRING}
-                            className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-canvas bg-ink font-mono text-[9px] font-bold text-canvas tabular-nums"
+                            className="absolute top-0 right-0 flex h-4 w-4 items-center justify-center rounded-full border border-canvas bg-ink font-mono text-[9px] font-bold text-canvas tabular-nums"
                           >
                             {stepIndex + 1}
                           </motion.span>
                         )}
-                      </span>
+                      </motion.button>
 
-                      {/* Inline pill label (desktop only for clean 390px mobile) */}
+                      {/* Label sits below the w-0 h-0 center point so its width NEVER shifts the dot */}
                       {mode === 'formation' && (
                         <span
                           className={cn(
-                            'hidden whitespace-nowrap rounded border border-hairline bg-surface/95 px-1.5 py-0.5 font-mono text-[10px] leading-none font-medium md:inline-block',
+                            'pointer-events-none absolute top-[21px] left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded border border-hairline bg-surface/95 px-1.5 py-0.5 font-mono text-[10px] leading-none font-medium md:inline-block',
                             isHighlighted ? 'text-emerald-accessible' : 'text-muted'
                           )}
                         >
                           {node.label.split(' & ')[0]}
                         </span>
                       )}
-                    </motion.button>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -486,12 +493,11 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
                       key={seq.id}
                       type="button"
                       aria-pressed={isActive}
-                      aria-label={`Highlight ${seq.label} passing sequence on pitch`}
                       onClick={() => handleToggleSequence(seq.id)}
                       className={cn(
-                        'pressable min-h-[40px] cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-[11px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]',
+                        'pressable min-h-[40px] cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-[11px] font-medium transition-colors duration-150',
                         isActive
-                          ? 'border-[var(--accent-text)] bg-[var(--accent-subtle)] text-emerald-accessible'
+                          ? 'border-emerald-pitch bg-[var(--accent-subtle)] text-emerald-accessible'
                           : 'border-hairline bg-canvas text-muted hover:border-[var(--border-strong)] hover:text-ink'
                       )}
                     >
@@ -503,7 +509,6 @@ export function PitchMap({ onOpenProjectDrawer }: PitchMapProps) {
             </div>
           </div>
 
-          {/* Tactical Inspector Panel (Right 4 cols ~34% on lg, fixed height on md+) */}
           <div className="lg:col-span-4">
             <TacticalInspector
               mode={mode}

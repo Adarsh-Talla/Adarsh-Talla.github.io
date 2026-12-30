@@ -1,9 +1,9 @@
 export type FormationId = '4-2-2-2' | '4-3-3' | '3-5-2';
 
 export interface Coord {
-  /** Horizontal percentage in canonical vertical pitch (0 = left touchline, 100 = right touchline) */
+  /** Horizontal desktop percentage (0 = left Defence goal -> 100 = right Attack goal) */
   x: number;
-  /** Vertical percentage in canonical vertical pitch (0 = attack goal, 100 = defence goal) */
+  /** Vertical desktop percentage (0 = top touchline -> 100 = bottom touchline, centerline = 50) */
   y: number;
 }
 
@@ -91,9 +91,9 @@ export const PITCH_NODES: PitchNode[] = [
     tools: ['Contribution Margin', 'Store P&L', 'Breakeven', 'Cohort LTV'],
     proof: 'Found -₹21.52 vs ₹97.17 margin across 316,981 delivered Zippto orders (340,249 raw orders).',
     positions: {
-      '4-2-2-2': { x: 34, y: 16 },
-      '4-3-3': { x: 50, y: 14 },
-      '3-5-2': { x: 66, y: 16 },
+      '4-2-2-2': { x: 84, y: 36 },
+      '4-3-3': { x: 82, y: 50 },
+      '3-5-2': { x: 84, y: 65 },
     },
   },
   {
@@ -104,9 +104,9 @@ export const PITCH_NODES: PitchNode[] = [
     tools: ['PRD & Specs', 'Market Sizing', 'Funnel Design', 'Stakeholder Alignment'],
     proof: 'Sized the ₹4.1 lakh crore Ditto "Missing Middle" market and shipped India Job Radar for 11 tracks.',
     positions: {
-      '4-2-2-2': { x: 66, y: 16 },
-      '4-3-3': { x: 20, y: 20 },
-      '3-5-2': { x: 34, y: 36 },
+      '4-2-2-2': { x: 84, y: 64 },
+      '4-3-3': { x: 82, y: 20 },
+      '3-5-2': { x: 60, y: 32 },
     },
   },
   {
@@ -117,9 +117,9 @@ export const PITCH_NODES: PitchNode[] = [
     tools: ['FCFF', 'Reverse DCF', 'CAPM WACC', 'Exit EV/EBITDA'],
     proof: 'Evolved Cipla Ltd. equity research model into a live Nifty 50 DCF engine hosted on GitHub Pages.',
     positions: {
-      '4-2-2-2': { x: 26, y: 37 },
-      '4-3-3': { x: 80, y: 78 },
-      '3-5-2': { x: 34, y: 16 },
+      '4-2-2-2': { x: 64, y: 24 },
+      '4-3-3': { x: 18, y: 84 },
+      '3-5-2': { x: 84, y: 35 },
     },
   },
   {
@@ -130,9 +130,9 @@ export const PITCH_NODES: PitchNode[] = [
     tools: ['SPSS 25', 'Sensitivity Grids', 'Fee Elasticity', 'Survey Design'],
     proof: 'SPSS factor study (N=150) explained 78.9% variance; Operational Efficiency led satisfaction (beta 0.39).',
     positions: {
-      '4-2-2-2': { x: 74, y: 37 },
-      '4-3-3': { x: 76, y: 45 },
-      '3-5-2': { x: 16, y: 40 },
+      '4-2-2-2': { x: 64, y: 76 },
+      '4-3-3': { x: 50, y: 76 },
+      '3-5-2': { x: 48, y: 14 },
     },
   },
   {
@@ -143,9 +143,9 @@ export const PITCH_NODES: PitchNode[] = [
     tools: ['DuckDB', 'PostgreSQL', 'MySQL', 'Reconciliation Views'],
     proof: 'Built a 10-view DuckDB pipeline over 340,249 raw orders with 12/12 parity assertions.',
     positions: {
-      '4-2-2-2': { x: 34, y: 58 },
-      '4-3-3': { x: 50, y: 47 },
-      '3-5-2': { x: 50, y: 52 },
+      '4-2-2-2': { x: 42, y: 35 },
+      '4-3-3': { x: 50, y: 50 },
+      '3-5-2': { x: 40, y: 50 },
     },
   },
   {
@@ -156,9 +156,9 @@ export const PITCH_NODES: PitchNode[] = [
     tools: ['SciPy', 'Welch t-test', 'SRM Checks', 'Diff-in-Diff'],
     proof: 'Verified +14.85% night order lift and novelty decay (+36.57% W9 → −0.03% W16; halo p = 0.275).',
     positions: {
-      '4-2-2-2': { x: 66, y: 58 },
-      '4-3-3': { x: 24, y: 45 },
-      '3-5-2': { x: 66, y: 36 },
+      '4-2-2-2': { x: 42, y: 65 },
+      '4-3-3': { x: 50, y: 24 },
+      '3-5-2': { x: 60, y: 68 },
     },
   },
   {
@@ -169,9 +169,9 @@ export const PITCH_NODES: PitchNode[] = [
     tools: ['Groq', 'Gemini', 'LLM-to-SQL', 'Custom GPTs'],
     proof: 'Shipped a read-only Groq (gpt-oss-120b) analyst writing verified DuckDB SQL inside Streamlit.',
     positions: {
-      '4-2-2-2': { x: 18, y: 80 },
-      '4-3-3': { x: 80, y: 20 },
-      '3-5-2': { x: 84, y: 40 },
+      '4-2-2-2': { x: 18, y: 16 },
+      '4-3-3': { x: 82, y: 80 },
+      '3-5-2': { x: 48, y: 86 },
     },
   },
   {
@@ -182,9 +182,9 @@ export const PITCH_NODES: PitchNode[] = [
     tools: ['Python 3.11', 'yfinance ETL', 'GitHub Actions', 'Scrapers'],
     proof: 'Automated daily NSE EOD snapshots, twice-daily job scrapes, and +30% faster equity screening.',
     positions: {
-      '4-2-2-2': { x: 39, y: 83 },
-      '4-3-3': { x: 39, y: 81 },
-      '3-5-2': { x: 50, y: 82 },
+      '4-2-2-2': { x: 18, y: 38 },
+      '4-3-3': { x: 18, y: 38 },
+      '3-5-2': { x: 18, y: 50 },
     },
   },
   {
@@ -195,9 +195,9 @@ export const PITCH_NODES: PitchNode[] = [
     tools: ['React 18', 'TypeScript', 'Vite', 'Tailwind CSS'],
     proof: 'Built India Job Radar PWA, NSE DCF Engine UI, and this portfolio with dark/light tokens.',
     positions: {
-      '4-2-2-2': { x: 61, y: 83 },
-      '4-3-3': { x: 20, y: 78 },
-      '3-5-2': { x: 76, y: 79 },
+      '4-2-2-2': { x: 18, y: 62 },
+      '4-3-3': { x: 18, y: 16 },
+      '3-5-2': { x: 18, y: 76 },
     },
   },
   {
@@ -208,9 +208,9 @@ export const PITCH_NODES: PitchNode[] = [
     tools: ['REST APIs', 'SWIFT', 'Supabase RLS', 'Telegram Alerts'],
     proof: 'Connected SWIFT with 6 banking REST APIs at Société Générale, cutting LC issuance from 3d to <4h.',
     positions: {
-      '4-2-2-2': { x: 82, y: 80 },
-      '4-3-3': { x: 61, y: 81 },
-      '3-5-2': { x: 24, y: 79 },
+      '4-2-2-2': { x: 18, y: 84 },
+      '4-3-3': { x: 18, y: 62 },
+      '3-5-2': { x: 18, y: 24 },
     },
   },
 ];
@@ -257,10 +257,10 @@ export const HEAT_ZONES: HeatZone[] = [
     telemetry: 'ZONE: ANALYTICS ENGINE · 340K+ ORDERS · 2 LIVE APPS',
     detail: 'Highest concentration of shipped output: DuckDB cleaning pipelines, SciPy A/B testing, and Python ETL.',
     nodes: ['duckdb-sql', 'python-auto', 'ab-testing'],
-    cx: 48,
-    cy: 64,
-    rx: 34,
-    ry: 24,
+    cx: 36,
+    cy: 48,
+    rx: 23,
+    ry: 32,
     intensity: 0.56,
   },
   {
@@ -269,10 +269,10 @@ export const HEAT_ZONES: HeatZone[] = [
     telemetry: 'ZONE: VALUATION & STRATEGY · NIFTY 50 DCF · −₹21.52 AUDIT',
     detail: 'Corporate finance models wired directly to market data, unit economics, and executive P&L recommendations.',
     nodes: ['dcf-val', 'unit-econ'],
-    cx: 32,
-    cy: 25,
-    rx: 28,
-    ry: 20,
+    cx: 74,
+    cy: 30,
+    rx: 20,
+    ry: 24,
     intensity: 0.42,
   },
   {
@@ -281,10 +281,10 @@ export const HEAT_ZONES: HeatZone[] = [
     telemetry: 'ZONE: PRODUCT SHIPPING · 6 BANKING APIS · 2× DAILY SYNC',
     detail: 'Production React UIs, Supabase cloud sync, GitHub Actions automation, and SWIFT/REST banking integrations.',
     nodes: ['react-ui', 'ops-api'],
-    cx: 72,
-    cy: 80,
-    rx: 27,
-    ry: 19,
+    cx: 20,
+    cy: 72,
+    rx: 18,
+    ry: 22,
     intensity: 0.36,
   },
 ];
