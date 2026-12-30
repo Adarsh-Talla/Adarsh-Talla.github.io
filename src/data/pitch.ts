@@ -228,9 +228,9 @@ export const PLAYBOOK_SEQUENCES: PlaybookSequence[] = [
     id: 'job-radar',
     label: 'India Job Radar',
     drawerId: 'job-radar',
-    steps: ['python-auto', 'ops-api', 'react-ui', 'product-gtm'],
-    outcome: 'Live aggregator scraping 7 ATS APIs + 3 feeds twice daily with Telegram alerts.',
-    metric: '2× Daily sync',
+    steps: ['python-auto', 'ops-api', 'llm-ai', 'react-ui', 'product-gtm'],
+    outcome: 'Pulls 450 verified company boards across 19 ATS platforms + 5 standalone feeds, with Groq classification and Telegram/Discord alerts.',
+    metric: '24 Sources',
   },
   {
     id: 'dcf-engine',
