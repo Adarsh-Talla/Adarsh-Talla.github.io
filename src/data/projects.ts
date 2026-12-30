@@ -83,9 +83,9 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     matchState:
       'Early-career candidates (0–2 yrs) in India waste hours checking separate company portals and stale job boards for product, strategy, analytics, and finance roles.',
     thePlay: [
-      'Pulls from 19 direct ATS platforms across 450 verified company boards—led by Greenhouse (117), Ashby (76), SmartRecruiters (51), Lever (35), Keka Hire (16), Workday (15), and Oracle Cloud HCM (11), plus 12 more (Rippling, Workable, Teamtailor, Breezy HR, Recruitee, BambooHR, Pinpoint HQ, Zoho Recruit, Phenom People, Freshteam, Eightfold AI, SAP SuccessFactors).',
-      'Adds 5 standalone feeds: Amazon Jobs Direct, Unstop, Hiring.cafe (via curl_cffi in CI), Startup Jobs (API with zero-key RSS fallback), and MeetFrank. Keeps direct company links over aggregators and splits active jobs.json from 90-day archived_jobs.json for fast mobile loads.',
-      'Wires 3 optional utility APIs: Groq (openai/gpt-oss-20b) for borderline job classification and a BYOK AI Resume Advisor in the job drawer, Telegram Bot & Discord Webhook for instant alerts, and Supabase for cross-device tracking and watchlist sync.',
+      'Pulls directly from 19 ATS platforms across 450 verified company boards (including Greenhouse, Ashby, Workday, and Lever), bypassing noisy third-party aggregators.',
+      'Layers in 5 standalone feeds (Amazon Jobs, Unstop, Hiring.cafe, Startup Jobs, MeetFrank) and splits active listings from 90-day archives for instant mobile loads.',
+      'Runs a Groq LLM to filter borderline fresher roles and power an in-drawer resume advisor, paired with instant Telegram/Discord alerts and optional Supabase sync.',
     ],
     stats: [
       { label: 'Job-Data Sources', value: '24', positive: true, note: '19 direct ATS + 5 standalone feeds' },
